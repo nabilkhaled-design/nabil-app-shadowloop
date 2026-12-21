@@ -300,10 +300,6 @@
       retry.type = "button";
       retry.addEventListener("click", startRecording);
       row.appendChild(retry);
-      var next = el("button", "btn small primary", "Next");
-      next.type = "button";
-      next.addEventListener("click", function () { $("btnMain").click(); });
-      row.appendChild(next);
       block.appendChild(row);
       block.appendChild(el("p", "score-note", "The number is how much of the sentence the phone understood, not how native you sound."));
       return;

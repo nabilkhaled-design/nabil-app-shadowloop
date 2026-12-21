@@ -25,26 +25,28 @@
     var changed = false;
     words.forEach(function (w, i) {
       var mark = marks[i] === undefined ? 0 : marks[i];
-      var key = w.toLowerCase();
+      var key = String(w || "").toLowerCase();
       if (!key) return;
-      var entry = store[key] || { w: w, misses: 0, streak: 0 };
+      var exists = !!store[key];
+
       if (mark >= 0.85) {
-        if (entry.misses > 0) {
-          entry.streak = (entry.streak || 0) + 1;
-          if (entry.streak >= 2) {
-            delete store[key];
-            changed = true;
-            return;
-          }
-          changed = true;
-        }
-      } else {
-        entry.misses = (entry.misses || 0) + 1;
-        entry.streak = 0;
-        entry.at = Date.now();
+        if (!exists) return; // a word he said right is never added
+        store[key].streak = (store[key].streak || 0) + 1;
         changed = true;
+        if (store[key].streak >= 2) { delete store[key]; }
+        return;
       }
+
+      // grammatical words are not worth drilling on their own
+      if (window.Stress && window.Stress.isWeak(key)) return;
+      if (key.length < 3) return;
+
+      var entry = store[key] || { w: w, misses: 0, streak: 0 };
+      entry.misses = (entry.misses || 0) + 1;
+      entry.streak = 0;
+      entry.at = Date.now();
       store[key] = entry;
+      changed = true;
     });
     if (changed) write(store);
     return list();
