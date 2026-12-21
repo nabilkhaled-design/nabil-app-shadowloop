@@ -184,6 +184,8 @@
     updateCount();
     if (window.speechSynthesis) {
       window.speechSynthesis.getVoices();
+      if (window.refreshVoices) window.refreshVoices();
+      setTimeout(function () { if (window.refreshVoices) window.refreshVoices(); }, 400);
       window.speechSynthesis.onvoiceschanged = function () { if (window.refreshVoices) window.refreshVoices(); };
     }
     if ("serviceWorker" in navigator) {
