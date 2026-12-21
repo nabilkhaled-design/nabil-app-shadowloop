@@ -199,9 +199,8 @@
   }
 
   function selectScreen(id) {
-    ["screen-text", "screen-media", "screen-youtube"].forEach(function (s) {
-      var el = $(s);
-      if (el) el.classList.toggle("hidden", s !== id);
+    Array.prototype.forEach.call(document.querySelectorAll(".screen"), function (el) {
+      el.classList.toggle("hidden", el.id !== id);
     });
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
       b.classList.toggle("on", b.getAttribute("data-screen") === id);
