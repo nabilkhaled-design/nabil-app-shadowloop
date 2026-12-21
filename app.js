@@ -239,7 +239,9 @@
   function setProgress() {
     var total = state.mode === "media" ? state.segments.length : state.sentences.length;
     $("progressText").textContent = (Math.min(state.index + 1, total)) + " / " + total;
-    $("progressBar").style.width = total ? ((state.index / total) * 100) + "%" : "0%";
+    var part = state.phase === "turn" ? 1 : 0.35;
+    var shown = total ? Math.min(1, (state.index + part) / total) : 0;
+    $("progressBar").style.width = (shown * 100) + "%";
   }
 
   /* ---------------- text / youtube practice ---------------- */

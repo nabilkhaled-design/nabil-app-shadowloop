@@ -117,6 +117,8 @@
 
     var isAudio = /^audio\//.test(file.type) || /\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(file.name);
     $("mediaWrap").classList.toggle("audio-only", isAudio);
+    $("audioCard").classList.toggle("hidden", !isAudio);
+    $("audioName").textContent = file.name;
 
     var reader = new FileReader();
     reader.onload = function () {
