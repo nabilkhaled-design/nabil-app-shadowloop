@@ -296,7 +296,10 @@
     stopSpeech();
     if (state.mode === "media" && window.SL && window.SL.pauseMedia) window.SL.pauseMedia();
     var n = state.done;
-    var unit = state.mode === "media" ? "segments shadowed" : "sentences shadowed";
+    var one = n === 1;
+    var unit = state.mode === "media"
+      ? (one ? "segment shadowed" : "segments shadowed")
+      : (one ? "sentence shadowed" : "sentences shadowed");
     $("finishCount").textContent = n + " " + unit;
     $("finishSub").textContent = n
       ? "Your mouth knows this piece a little better now."
