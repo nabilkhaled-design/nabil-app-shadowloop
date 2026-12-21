@@ -1,7 +1,8 @@
 /* ShadowLoop - pitch.
    The contour of the attempt is measured on the device with plain
-   autocorrelation over the recorded buffer. Nothing is uploaded and the buffer
-   is dropped when the attempt is over. The target line is the shape to aim
+   autocorrelation over the recorded buffer, on the device. The buffer is
+   dropped when the attempt is over. (The speech recogniser keeps its own copy
+   only long enough to send it to the browser's speech service.) The target line is the shape to aim
    for (strong words up, statements down, questions up at the end); it is not a
    recording of the model voice. */
 (function () {

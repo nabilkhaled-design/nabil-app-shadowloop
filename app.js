@@ -1,6 +1,8 @@
 /* ShadowLoop - v1
    Three modes: paste a text, upload a media file, YouTube transcript.
-   No network calls except the page itself. */
+   The page makes no network calls of its own. The pronunciation check uses
+   the phone's speech recogniser, which sends the recorded voice to the
+   browser's speech service; the app stores nothing and keeps no recording. */
 (function () {
   "use strict";
 

@@ -1,9 +1,10 @@
 /* ShadowLoop - pronunciation check.
    Records the attempt with MediaRecorder (for the mic level only), runs the
    phone's own speech recogniser on the same attempt, then compares the words
-   it heard with the target sentence. Nothing is uploaded by this app and no
-   recording is kept. The number measures whether the recogniser understood
-   each word, not how native the speaker sounds. */
+   it heard with the target sentence. The app itself keeps no recording and
+   stores nothing, but the recogniser does send the voice to the browser's
+   speech service to turn it into words. The number measures whether the
+   recogniser understood each word, not how native the speaker sounds. */
 (function () {
   "use strict";
 
@@ -245,6 +246,7 @@
       b.addEventListener("click", startRecording);
       block.appendChild(b);
       block.appendChild(el("p", "score-hint", "Tap, then say the sentence"));
+      block.appendChild(el("p", "score-note voice-note", "Your voice goes to the browser's speech service to be turned into words. This app stores nothing and keeps no recording."));
       return;
     }
 
@@ -260,6 +262,7 @@
       for (var i = 0; i < 9; i++) levels.appendChild(el("i"));
       block.appendChild(levels);
       block.appendChild(el("p", "score-hint", "Listening… say the sentence, then tap Stop"));
+      block.appendChild(el("p", "score-note voice-note", "Your voice goes to the browser's speech service to be turned into words. This app stores nothing and keeps no recording."));
       return;
     }
 
@@ -269,6 +272,7 @@
       again.type = "button";
       again.addEventListener("click", startRecording);
       block.appendChild(again);
+      block.appendChild(el("p", "score-note voice-note", "Your voice goes to the browser's speech service to be turned into words. This app stores nothing and keeps no recording."));
       return;
     }
 
@@ -302,6 +306,7 @@
       row.appendChild(retry);
       block.appendChild(row);
       block.appendChild(el("p", "score-note", "The number is how much of the sentence the phone understood, not how native you sound."));
+      block.appendChild(el("p", "score-note voice-note", "Your voice goes to the browser's speech service to be turned into words. This app stores nothing and keeps no recording."));
       return;
     }
   }
