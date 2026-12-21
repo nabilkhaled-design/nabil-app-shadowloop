@@ -223,6 +223,7 @@
 
   function setPhase(phase) {
     state.phase = phase;
+    document.dispatchEvent(new CustomEvent("slphase", { detail: { phase: phase, mode: state.mode } }));
     var banner = $("stateBanner");
     var label = $("stateText");
     if (phase === "listen") {
@@ -269,6 +270,7 @@
     var token = ++state.speakToken;
     var s = state.sentences[state.index];
     renderWords(s);
+    document.dispatchEvent(new CustomEvent("slsentence", { detail: { text: s, index: state.index } }));
     setProgress();
     setPhase("listen");
     speak(s, token).then(function () {
