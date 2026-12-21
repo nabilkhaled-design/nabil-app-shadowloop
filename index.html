@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f5">
+<meta name="description" content="ShadowLoop - shadowing practice from a text, a video or a YouTube transcript.">
+<title>ShadowLoop - shadowing practice</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ============ HOME ============ -->
+  <div id="homeView">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="#12655a"/>
+          <path d="M14 18c0-3 2.4-5 5.4-5s5.4 2 5.4 5-2.4 4.6-5.4 5.6S14 25.6 14 28.6s2.4 5.4 5.4 5.4 5.4-2.2 5.4-5.2"
+                fill="none" stroke="#eaf6f2" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="33.5" cy="18" r="2.2" fill="#9fe0c8"/>
+          <circle cx="33.5" cy="27" r="2.2" fill="#9fe0c8" opacity=".75"/>
+          <circle cx="33.5" cy="36" r="2.2" fill="#9fe0c8" opacity=".45"/>
+        </svg>
+        <div>
+          <h1>ShadowLoop</h1>
+          <p>Listen, repeat, improve</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ---------- TEXT ---------- -->
+      <section class="screen" id="screen-text">
+        <label class="lbl" for="textInput">Paste your text</label>
+        <textarea id="textInput" rows="6" placeholder="Paste a paragraph or a few lines in English, then start." autocomplete="off" spellcheck="false"></textarea>
+        <div class="counter" id="textCount">0 sentences</div>
+        <button class="btn primary" id="btnStartText">Start shadowing</button>
+
+        <div class="card">
+          <div class="setting">
+            <span class="setting-label">Speed</span>
+            <div class="seg" id="speedSeg" role="group" aria-label="Reading speed">
+              <button type="button" data-rate="0.6">0.6×</button>
+              <button type="button" data-rate="0.8">0.8×</button>
+              <button type="button" data-rate="1" class="on">1×</button>
+              <button type="button" data-rate="1.2">1.2×</button>
+            </div>
+          </div>
+          <div class="setting">
+            <label class="setting-label" for="voiceSelect">Voice</label>
+            <select id="voiceSelect"></select>
+          </div>
+        </div>
+        <p class="hint">While practising, tap any word to see its meaning and an example.</p>
+      </section>
+
+      <!-- ---------- MEDIA ---------- -->
+      <section class="screen hidden" id="screen-media">
+        <label class="lbl">Upload a video or audio file</label>
+        <div class="dropzone" id="dropzone">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="dz-icon"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>Choose a file</strong>
+          <span>MP4, MP3, M4A, WAV, WebM</span>
+          <input type="file" id="fileInput" accept="video/*,audio/*">
+        </div>
+        <p class="hint">The file stays on your phone. It is cut into segments at the pauses, and you repeat each segment.</p>
+        <div class="card status-card hidden" id="analyseCard">
+          <div class="spinner"></div>
+          <span id="analyseText">Reading the audio…</span>
+        </div>
+      </section>
+
+      <!-- ---------- YOUTUBE ---------- -->
+      <section class="screen hidden" id="screen-youtube">
+        <label class="lbl" for="ytUrl">YouTube link</label>
+        <input type="url" id="ytUrl" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+
+        <label class="lbl" for="ytTranscript">Paste the transcript here</label>
+        <textarea id="ytTranscript" rows="6" placeholder="Open the video, tap Show transcript, copy it, and paste it here." autocomplete="off" spellcheck="false"></textarea>
+
+        <button class="btn primary" id="btnStartYt">Build the exercise</button>
+
+        <div class="note">
+          <strong>Why the transcript?</strong>
+          <p>A web page is not allowed to pull the audio out of a YouTube video, so the app cannot listen to the video for you. The honest route is this one: you paste the transcript, and the app rebuilds the sentences as audio and as a shadowing exercise.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" id="tabbar">
+      <button type="button" class="tab on" data-screen="screen-text">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h14M5 16h8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Text</span>
+      </button>
+      <button type="button" class="tab" data-screen="screen-media">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        <span>Video</span>
+      </button>
+      <button type="button" class="tab" data-screen="screen-youtube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 9.8l4.5 2.2-4.5 2.2z" fill="currentColor"/></svg>
+        <span>YouTube</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <div id="practiceView" class="hidden">
+    <header class="phead">
+      <button type="button" class="iconbtn" id="btnQuit" aria-label="Close practice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="phead-mid">
+        <span id="progressText">1 / 10</span>
+        <div class="progress"><div id="progressBar"></div></div>
+      </div>
+      <span class="chip" id="modeChip">Text</span>
+    </header>
+
+    <div class="practice-body">
+      <div class="media-wrap hidden" id="mediaWrap">
+        <video id="mediaEl" playsinline preload="metadata"></video>
+      </div>
+
+      <div class="subtitle-box" id="subtitleBox">
+        <p id="subText" class="subtext"></p>
+      </div>
+
+      <div class="state-banner" id="stateBanner">
+        <span class="dot" id="stateDot"></span>
+        <span id="stateText">Listen</span>
+      </div>
+
+      <div class="timeline hidden" id="timeline">
+        <div class="timeline-track" id="timelineTrack"></div>
+        <div class="timeline-info" id="timelineInfo">Segment 1 of 1</div>
+      </div>
+    </div>
+
+    <div class="pfoot">
+      <button type="button" class="btn ghost" id="btnReplay">Play again</button>
+      <button type="button" class="btn primary" id="btnMain">Your turn is over? Next</button>
+    </div>
+  </div>
+
+  <!-- ============ FINISH ============ -->
+  <div id="finishView" class="hidden">
+    <div class="finish">
+      <div class="finish-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>Nice work</h2>
+      <p class="finish-count" id="finishCount">10 sentences shadowed</p>
+      <p class="finish-sub" id="finishSub">Your mouth now knows this text a little better.</p>
+      <button class="btn primary" id="btnAgain">Go again</button>
+      <button class="btn ghost" id="btnFinishDone">Done</button>
+    </div>
+  </div>
+
+  <!-- ============ WORD SHEET ============ -->
+  <div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
+  <div class="sheet hidden" id="wordSheet" role="dialog" aria-modal="true" aria-labelledby="wordTitle">
+    <div class="sheet-grip"></div>
+    <h3 id="wordTitle">word</h3>
+    <p class="word-pos" id="wordPos"></p>
+    <p class="word-mean" id="wordMeaning"></p>
+    <p class="word-ex" id="wordExample"></p>
+    <div class="sheet-actions">
+      <button class="btn ghost" id="btnSayWord">Hear it</button>
+      <button class="btn primary" id="btnCloseSheet">Close</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="dict.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
