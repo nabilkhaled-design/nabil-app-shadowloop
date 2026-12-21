@@ -1,4 +1,4 @@
-var CACHE = "shadowloop-v3";
+var CACHE = "shadowloop-v4";
 var ASSETS = ["./", "index.html", "styles.css", "app.js", "media.js", "ui.js", "dict.js", "manifest.webmanifest", "icon.svg", "icon-192.png"];
 
 self.addEventListener("install", function (e) {

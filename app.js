@@ -256,6 +256,7 @@
     $("mediaWrap").classList.add("hidden");
     $("timeline").classList.add("hidden");
     $("subtitleBox").classList.remove("hidden");
+    $("practiceHint").classList.remove("hidden");
     $("homeView").classList.add("hidden");
     $("finishView").classList.add("hidden");
     $("practiceView").classList.remove("hidden");
