@@ -57,6 +57,11 @@
             <select id="voiceSelect"></select>
           </div>
         </div>
+        <div class="card mistakes-card hidden" id="mistakesCard">
+          <div class="drill-head"><strong>My mistakes</strong><span class="drill-score" id="mistakeCount">0 words</span></div>
+          <p class="hint" id="mistakeList">Words the phone did not understand. Two right tries in a row and a word leaves the list.</p>
+          <button class="btn small primary" id="btnDrillMistakes" type="button">Practise my mistakes</button>
+        </div>
         <p class="hint">While practising, tap any word to see its meaning and an example.</p>
       </section>
 
@@ -91,6 +96,41 @@
           <p>A web page is not allowed to pull the audio out of a YouTube video, so the app cannot listen to the video for you. The honest route is this one: you paste the transcript, and the app rebuilds the sentences as audio and as a shadowing exercise.</p>
         </div>
       </section>
+      <!-- ---------- STRESS ---------- -->
+      <section class="screen hidden" id="screen-stress">
+        <p class="lbl">Stress practice</p>
+
+        <div class="card drill-card">
+          <div class="drill-head"><strong>1. Tap the beat</strong><span class="drill-score" id="score-beat">not started</span></div>
+          <p class="hint">A word appears. Tap the syllable you hear as strongest.</p>
+          <button class="btn small primary" id="btnDrillBeat" type="button">Start</button>
+          <div class="drill-body" id="drill-beat-body"></div>
+        </div>
+
+        <div class="card drill-card">
+          <div class="drill-head"><strong>2. Odd one out</strong><span class="drill-score" id="score-odd">not started</span></div>
+          <p class="hint">Three words, one has its stress in a different place.</p>
+          <button class="btn small primary" id="btnDrillOdd" type="button">Start</button>
+          <div class="drill-body" id="drill-odd-body"></div>
+        </div>
+
+        <div class="card drill-card">
+          <div class="drill-head"><strong>3. Say it with the beat</strong><span class="drill-score" id="score-rhythm">not started</span></div>
+          <p class="hint">A sentence with the strong words in bold, and a click on each beat.</p>
+          <button class="btn small primary" id="btnDrillRhythm" type="button">Start</button>
+          <div class="drill-body" id="drill-rhythm-body"></div>
+        </div>
+
+        <div class="card drill-card">
+          <div class="drill-head"><strong>4. Stress shifts</strong><span class="drill-score" id="score-shift">not started</span></div>
+          <p class="hint">Families where the stress moves: PHO-to-graph, pho-TO-gra-phy.</p>
+          <button class="btn small primary" id="btnDrillShift" type="button">Start</button>
+          <div class="drill-body" id="drill-shift-body"></div>
+        </div>
+
+        <p class="hint">Only words whose stress the app actually knows appear here. It does not guess.</p>
+      </section>
+
     </main>
 
     <nav class="tabbar" id="tabbar">
@@ -101,6 +141,10 @@
       <button type="button" class="tab" data-screen="screen-media">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
         <span>Video</span>
+      </button>
+      <button type="button" class="tab" data-screen="screen-stress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>Stress</span>
       </button>
       <button type="button" class="tab" data-screen="screen-youtube">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 9.8l4.5 2.2-4.5 2.2z" fill="currentColor"/></svg>
@@ -192,7 +236,11 @@
 <script src="dict.js?v=5"></script>
 <script src="app.js?v=5"></script>
 <script src="media.js?v=5"></script>
-<script src="ui.js?v=7"></script>
+<script src="ui.js?v=8"></script>
 <script src="score.js?v=1"></script>
+<script src="mistakes.js?v=1"></script>
+<script src="stress.js?v=1"></script>
+<script src="pitch.js?v=1"></script>
+<script src="drills.js?v=1"></script>
 </body>
 </html>

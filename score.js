@@ -167,6 +167,65 @@
     });
   }
 
+  function buildBeatLine(text) {
+    if (!window.Stress) return null;
+    var words = String(text || "").split(/\s+/).filter(Boolean);
+    if (!words.length) return null;
+    var known = 0;
+    var p = el("p", "beat-line");
+    words.forEach(function (w) {
+      var clean = w.toLowerCase().replace(/[^a-z']/g, "");
+      var syl = window.Stress.syllables(clean);
+      var span = el("span", window.Stress.isWeak(clean) ? "beat-weak" : "beat-strong");
+      if (syl) {
+        known++;
+        var parts = window.Stress.of(clean).split("-");
+        parts.forEach(function (part, i) {
+          if (i) span.appendChild(document.createTextNode("-"));
+          if (/[A-Z]/.test(part) && part === part.toUpperCase()) {
+            var b = document.createElement("b");
+            b.textContent = part.toLowerCase();
+            span.appendChild(b);
+          } else {
+            span.appendChild(document.createTextNode(part.toLowerCase()));
+          }
+        });
+        span.appendChild(document.createTextNode(w.match(/[.,!?;:]$/) ? w.slice(-1) : ""));
+      } else {
+        span.textContent = w;
+      }
+      p.appendChild(span);
+      p.appendChild(document.createTextNode(" "));
+    });
+    return known ? p : null;
+  }
+
+  function drawPitch() {
+    var canvas = $("pitchCanvas");
+    if (!canvas || !window.Pitch) return;
+    var words = String(target || "").split(/\s+/).filter(Boolean);
+    window.Pitch.draw(canvas, {
+      hz: last && last.pitch ? last.pitch.hz : [],
+      target: window.Pitch.targetShape(target, words)
+    });
+  }
+
+  function decodeAndDraw(blob) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || !window.Pitch || !blob) return;
+    var finish = function (audioBuffer, ctx) {
+      try { last.pitch = window.Pitch.contour(audioBuffer); } catch (e) {}
+      try { ctx.close(); } catch (e) {}
+      drawPitch();
+    };
+    if (blob.arrayBuffer) {
+      blob.arrayBuffer().then(function (buf) {
+        var ctx = new AC();
+        ctx.decodeAudioData(buf, function (ab) { finish(ab, ctx); }, function () { try { ctx.close(); } catch (e) {} });
+      }).catch(function () {});
+    }
+  }
+
   function render() {
     if (!block) return;
     block.innerHTML = "";
@@ -223,6 +282,19 @@
       block.appendChild(legend);
       block.appendChild(el("p", "score-sub", last.matched + " of " + last.count + " words understood"));
       if (last.said) block.appendChild(el("p", "score-said", 'Heard: "' + last.said + '"'));
+
+      var beat = buildBeatLine(target);
+      if (beat) block.appendChild(beat);
+
+      var canvas = el("canvas", "pitch-canvas");
+      canvas.id = "pitchCanvas";
+      block.appendChild(canvas);
+      var pl = el("p", "pitch-legend");
+      pl.appendChild(el("span", "lg-user", "your pitch"));
+      pl.appendChild(el("span", "lg-target", "the shape to aim for"));
+      block.appendChild(pl);
+      block.appendChild(el("p", "score-note", "The pitch line is a rough picture from the phone's microphone, not a lab measurement. The dashed line is the shape to aim for, not a recording of the model voice."));
+
       var row = el("div", "score-row");
       var retry = el("button", "btn small ghost", "Try again");
       retry.type = "button";
@@ -389,6 +461,10 @@
     if (finishing) return;
     finishing = true;
     var said = String(heard || "").trim();
+    var blob = null;
+    if (chunks && chunks.length) {
+      try { blob = new Blob(chunks, { type: (recorder && recorder.mimeType) || "audio/webm" }); } catch (e) { blob = null; }
+    }
     cleanup();
 
     if (!said) {
@@ -399,10 +475,16 @@
     }
 
     var result = alignSentence(target, said);
-    last = { score: result.score, marks: result.marks, matched: result.matched, count: result.count || normalizeWords(target).length, said: said };
+    last = { score: result.score, marks: result.marks, matched: result.matched, count: result.count || normalizeWords(target).length, said: said, pitch: null };
     state = "result";
     paintWords(result.marks);
+    if (window.Mistakes) {
+      window.Mistakes.record(normalizeWords(target), result.marks);
+      if (window.updateMistakeCard) window.updateMistakeCard();
+    }
     render();
+    if (blob) decodeAndDraw(blob);
+    else drawPitch();
   }
 
   function currentSentence() {
@@ -449,6 +531,11 @@
   }
 
   // used by the test harness: score a sentence against text the recogniser might return
+  window.speakWord = function (w) {
+    if (!SL || !SL.speak) return;
+    try { SL.speak(String(w)); } catch (e) {}
+  };
+
   window.SLScore = {
     align: alignSentence,
     simulate: function (targetText, saidText) {
@@ -460,7 +547,12 @@
       last = { score: r.score, marks: r.marks, matched: r.matched, count: r.count, said: saidText };
       state = "result";
       paintWords(r.marks);
+      if (window.Mistakes) {
+        window.Mistakes.record(normalizeWords(targetText), r.marks);
+        if (window.updateMistakeCard) window.updateMistakeCard();
+      }
       render();
+      drawPitch();
       return r;
     },
     state: function () { return state; }

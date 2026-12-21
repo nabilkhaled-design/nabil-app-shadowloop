@@ -83,7 +83,7 @@
     SL.state.index = 0;
     SL.state.done = 0;
     SL.state.mode = mode;
-    $("modeChip").textContent = mode === "youtube" ? "YouTube" : "Text";
+    $("modeChip").textContent = mode === "youtube" ? "YouTube" : (mode === "mistakes" ? "Mistakes" : "Text");
     $("mediaWrap").classList.add("hidden");
     $("timeline").classList.add("hidden");
     $("subtitleBox").classList.remove("hidden");
@@ -92,6 +92,27 @@
     $("finishView").classList.add("hidden");
     $("practiceView").classList.remove("hidden");
     SL.playSentence();
+  }
+
+  /* ---------------- mistakes ---------------- */
+  function updateMistakeCard() {
+    var card = $("mistakesCard");
+    if (!card || !window.Mistakes) return;
+    var words = window.Mistakes.list();
+    card.classList.toggle("hidden", words.length === 0);
+    $("mistakeCount").textContent = words.length + (words.length === 1 ? " word" : " words");
+    $("mistakeList").textContent = words.slice(0, 12).map(function (e) { return e.w; }).join(", ") +
+      (words.length > 12 ? "…" : "");
+  }
+  window.updateMistakeCard = updateMistakeCard;
+
+  if ($("btnDrillMistakes")) {
+    $("btnDrillMistakes").addEventListener("click", function () {
+      if (!window.Mistakes) return;
+      var list = window.Mistakes.drill();
+      if (!list.length) return;
+      startSentences(list, "mistakes");
+    });
   }
 
   /* ---------------- practice controls ---------------- */
@@ -183,6 +204,7 @@
     if (SL.state.lastTranscript) ytInput.value = SL.state.lastTranscript;
     paintSpeed();
     updateCount();
+    updateMistakeCard();
     if (window.speechSynthesis) {
       window.speechSynthesis.getVoices();
       if (window.refreshVoices) window.refreshVoices();

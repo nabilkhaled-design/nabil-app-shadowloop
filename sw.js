@@ -1,5 +1,5 @@
-var CACHE = "shadowloop-v8";
-var ASSETS = ["./", "index.html", "styles.css", "app.js", "media.js", "ui.js", "dict.js", "score.js", "manifest.webmanifest", "icon.svg", "icon-192.png"];
+var CACHE = "shadowloop-v9";
+var ASSETS = ["./", "index.html", "styles.css", "app.js", "media.js", "ui.js", "dict.js", "score.js", "mistakes.js", "stress.js", "pitch.js", "drills.js", "manifest.webmanifest", "icon.svg", "icon-192.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
