@@ -1,4 +1,4 @@
-var CACHE = "shadowloop-v5";
+var CACHE = "shadowloop-v6";
 var ASSETS = ["./", "index.html", "styles.css", "app.js", "media.js", "ui.js", "dict.js", "manifest.webmanifest", "icon.svg", "icon-192.png"];
 
 self.addEventListener("install", function (e) {
@@ -30,7 +30,7 @@ self.addEventListener("fetch", function (e) {
   }
 
   e.respondWith(
-    caches.match(e.request, {ignoreSearch: true}).then(function (hit) {
+    caches.match(e.request).then(function (hit) {
       var net = fetch(e.request).then(function (res) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
